@@ -1,0 +1,49 @@
+name: todo-express
+services:
+  app:
+    build: .
+    environment:
+      PORT: "${PORT:-3000}"
+      OWNER_LOGIN: "${OWNER_LOGIN:-}"
+      OWNER_FULL_NAME: "${OWNER_FULL_NAME:-}"
+      API_TOKEN: "${API_TOKEN:-}"
+      DATABASE_URL: "${DATABASE_URL:-}"
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB:-todo_db}"
+      POSTGRES_USER: "${POSTGRES_USER:-todo_user}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-}"
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  test-db:
+    image: postgres:17
+    profiles: [test]
+    environment:
+      POSTGRES_DB: todo_test
+      POSTGRES_USER: "${POSTGRES_USER:-todo_user}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-}"
+    ports:
+      - "127.0.0.1:5433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  postgres_data:

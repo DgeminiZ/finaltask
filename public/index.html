@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Список дел</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand"><span class="brand-icon" aria-hidden="true">✓</span> Список дел</div>
+        <div id="account" class="account" hidden>
+          <div class="identity">
+            <strong id="author-name"></strong>
+            <span id="author-login"></span>
+          </div>
+          <button id="logout" class="button secondary" type="button">Выйти</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="login-view" class="panel login-panel" aria-labelledby="login-heading">
+        <h1 id="login-heading">Вход в список дел</h1>
+        <p class="muted">Введите API-токен, чтобы открыть задачи.</p>
+        <form id="login-form">
+          <label for="token">API-токен</label>
+          <input id="token" type="password" name="token" autocomplete="off" required>
+          <button id="login-button" class="button primary" type="submit">Войти</button>
+        </form>
+        <p id="login-error" class="error" role="alert"></p>
+      </section>
+
+      <section id="tasks-view" hidden aria-labelledby="tasks-heading">
+        <h1 id="tasks-heading" tabindex="-1">Мои задачи</h1>
+        <div class="summary" aria-label="Сводка по задачам">
+          <div class="stat"><span class="stat-mark" aria-hidden="true"></span><div><span class="muted">Активные</span><strong id="active-count">0</strong></div></div>
+          <div class="stat"><span class="stat-mark complete" aria-hidden="true"></span><div><span class="muted">Выполненные</span><strong id="done-count">0</strong></div></div>
+        </div>
+        <div class="panel task-panel">
+          <form id="create-form">
+            <label for="new-title">Новая задача</label>
+            <div class="input-row">
+              <input id="new-title" name="title" placeholder="Что нужно сделать?" required>
+              <button id="create-button" class="button primary" type="submit">Добавить</button>
+            </div>
+          </form>
+          <div class="list-toolbar">
+            <div class="filters" role="group" aria-label="Фильтр задач">
+              <button class="filter" type="button" data-filter="all" aria-pressed="true">Все</button>
+              <button class="filter" type="button" data-filter="active" aria-pressed="false">Активные</button>
+              <button class="filter" type="button" data-filter="done" aria-pressed="false">Выполненные</button>
+            </div>
+            <button id="refresh" class="button secondary" type="button"><span aria-hidden="true">↻</span> Обновить</button>
+          </div>
+          <p id="task-error" class="error" role="alert"></p>
+          <p id="task-status" class="list-status muted" role="status"></p>
+          <ul id="task-list" class="task-list" aria-label="Задачи"></ul>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="edit-dialog" aria-labelledby="edit-heading">
+      <form id="edit-form">
+        <h2 id="edit-heading">Редактирование задачи</h2>
+        <label for="edit-title">Название</label>
+        <input id="edit-title" name="title" required>
+        <div class="dialog-actions">
+          <button id="cancel-edit" class="button secondary" type="button">Отмена</button>
+          <button class="button primary" type="submit">Сохранить</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="task-template">
+      <li class="task-row">
+        <label class="task-label"><input type="checkbox"><span class="task-title"></span></label>
+        <div class="task-actions">
+          <button class="button secondary edit" type="button">Изменить</button>
+          <button class="button danger remove" type="button">Удалить</button>
+        </div>
+      </li>
+    </template>
+  </body>
+</html>
