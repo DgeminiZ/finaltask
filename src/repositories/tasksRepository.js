@@ -13,7 +13,6 @@ export function createTasksRepository(pool, ownerLogin) {
       throw new HttpError(503, 'База данных недоступна.');
     }
   }
-  }
 
   return {
     async create({ title, runId }) {
@@ -59,3 +58,4 @@ export function createTasksRepository(pool, ownerLogin) {
       return rowCount > 0;
     },
   };
+}
