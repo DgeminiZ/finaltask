@@ -7,10 +7,12 @@ export function createTasksRepository(pool, ownerLogin) {
   async function query(sql, values) {
     try {
       return await pool.query(sql, values);
-    } catch {
-      console.error('Не удалось выполнить операцию в PostgreSQL.');
+    } catch (error) {
+      console.error('ПОДРОБНАЯ ОШИБКА БД:', error.message); // Выведет причину
+      console.error(error); // Покажет стек вызовов (полезно)
       throw new HttpError(503, 'База данных недоступна.');
     }
+  }
   }
 
   return {
@@ -57,4 +59,3 @@ export function createTasksRepository(pool, ownerLogin) {
       return rowCount > 0;
     },
   };
-}
